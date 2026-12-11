@@ -4,7 +4,7 @@ export const topics = {
   carreira: { label: "Carreira", en: "Career", color: "#ff6b4a" },
   projetos: { label: "Projetos", en: "Projects", color: "#ff9b3d" },
   estudos: { label: "Estudos", en: "Studies", color: "#45bdb3" },
-  opiniao: { label: "Opinião", en: "Opinion", color: "#ff7eac" },
+  opiniao: { label: "Opinião", en: "Opinion", color: "#80aaff" },
   ferramentas: { label: "Ferramentas", en: "Tools", color: "#8cc760" },
   notas: { label: "Notas", en: "Notes", color: "#ffc93c" },
 } as const;

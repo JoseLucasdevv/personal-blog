@@ -23,13 +23,11 @@ export async function Home({
           <h1>
             {en ? (
               <>
-                I write about what I <i>build</i>, what I <i>study</i> and what
-                I <i>think</i> about technology.
+                I was still <i>thinking</i> about it on the way home.
               </>
             ) : (
               <>
-                Escrevo sobre o que eu <i>construo</i>, o que eu <i>estudo</i> e
-                o que eu <i>penso</i> de tecnologia.
+                Fiquei <i>pensando</i> nisso no caminho de volta.
               </>
             )}
           </h1>
@@ -39,8 +37,8 @@ export async function Home({
             <img src="/jose-lucas.jpg" alt="" width="72" height="72" />
             <p>
               {en
-                ? "I'm José Lucas, a full stack developer in Teresina. Here are the stories behind my projects, my study notes and a few opinions."
-                : "Sou José Lucas, desenvolvedor full stack em Teresina. Aqui ficam os bastidores dos sistemas que eu faço, minhas anotações de estudo e algumas opiniões."}
+                ? "I’m José Lucas Oliveira. I’ve worked as a software engineer for over three years. If we sat down for coffee, I’d probably start by telling you about a project. Ten minutes later, we might be wondering why an idea that sounded so promising never took off. I started this blog to see where those conversations go."
+                : "Sou José Lucas Oliveira. Trabalho como engenheiro de software há mais de três anos. Se a gente sentasse pra tomar um café, eu provavelmente começaria te contando de um projeto. Dez minutos depois, talvez a gente estivesse tentando entender por que uma ideia tão boa ficou só no papel. Abri este blog pra ver aonde essas conversas vão."}
             </p>
           </div>
         )}

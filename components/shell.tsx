@@ -35,7 +35,7 @@ export function Shell({
             <a className="brand small" href={home}>
               joselucasvo_
             </a>
-            <span>José Lucas Oliveira · Teresina, PI</span>
+            <span>José Lucas Oliveira</span>
             <a href="/rss.xml">RSS</a>
           </footer>
         </div>

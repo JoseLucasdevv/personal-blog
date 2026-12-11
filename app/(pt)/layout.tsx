@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "José Lucas · Blog", template: "%s · joselucasvo_" },
   description:
-    "Bastidores dos projetos, anotações de estudo e opiniões de José Lucas sobre tecnologia.",
+    "Blog pessoal de José Lucas Oliveira. Escrevo sobre meu trabalho como engenheiro de software, ideias de negócio e experiências que me fazem pensar.",
   alternates: { types: { "application/rss+xml": "/rss.xml" } },
 };
 export default function Layout({ children }: LayoutProps<"/">) {
