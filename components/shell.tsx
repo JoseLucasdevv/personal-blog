@@ -24,7 +24,7 @@ export function Shell({
         <div className="shell">
           <header className="masthead">
             <a className="brand" href={home}>
-              joselucasvo_<span>blog</span>
+              @joselucasvo_<span>blog</span>
             </a>
             <nav aria-label={en ? "Navigation" : "Navegação"}>
               <a href={home + "#arquivo"}>{en ? "Archive" : "Arquivo"}</a>
