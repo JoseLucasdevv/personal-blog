@@ -48,7 +48,7 @@ export async function PublicArticle({
 }) {
   const post = await get(slug, locale);
   return (
-    <main>
+    <main className="public-article">
       <Article post={post} locale={locale} date={post.publishedAt} />
     </main>
   );

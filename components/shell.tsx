@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/lib/post";
 import { Footer } from "@/components/footer";
 import "@/app/style.css";
+import "@/app/motion.css";
 
 export function Shell({
   children,
