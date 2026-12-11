@@ -57,8 +57,17 @@ export function Body({ edition }: { edition: Edition }) {
     <div className="prose">
       {edition.blocks.map((b, i) => {
         switch (b.type) {
-          case "paragraph":
+          case "paragraph": {
+            const citation = b.text.match(/^(\[\d+\]\s[\s\S]*?\s)(https:\/\/[^\s]+)$/);
+            if (citation) {
+              return (
+                <p key={i}>
+                  {citation[1]}<a href={citation[2]}>{citation[2]}</a>
+                </p>
+              );
+            }
             return <p key={i}>{b.text}</p>;
+          }
           case "heading":
             return <h2 key={i}>{b.text}</h2>;
           case "highlight":
