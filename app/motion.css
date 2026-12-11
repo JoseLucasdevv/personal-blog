@@ -27,7 +27,7 @@
   inset: auto 0 1px;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #bc592a, var(--warm));
+  background: linear-gradient(90deg, var(--nav-accent), var(--warm));
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -65,12 +65,13 @@
     text-decoration-color: var(--accent);
   }
   .read-button:hover:not(:active) {
-    border-color: #563425;
-    background: #563425;
+    border-color: var(--button-hover);
+    background: var(--button-hover);
     box-shadow: 0 5px 0 #7941255c, 0 11px 22px #4b2b2126;
   }
   .read-button.secondary:hover:not(:active) {
-    background: #f7e7d6;
+    border-color: var(--archive-accent);
+    background: var(--archive-fill);
   }
   .footer-social-link:hover {
     border-color: var(--social-color);
@@ -113,7 +114,8 @@
   }
   .topics a,
   .read-button,
-  .footer-social-link {
+  .footer-social-link,
+  .theme-toggle {
     transition: translate 200ms ease, box-shadow 200ms ease, background-color 200ms ease, border-color 200ms ease;
   }
   .read-button span,
@@ -122,7 +124,8 @@
   }
   .topics a:active,
   .read-button:active,
-  .footer-social-link:active {
+  .footer-social-link:active,
+  .theme-toggle:active {
     translate: 0 1px;
   }
 
@@ -184,7 +187,8 @@
   }
   .topics a:hover:not(:active),
   .read-button:hover:not(:active),
-  .footer-social-link:hover:not(:active) {
+  .footer-social-link:hover:not(:active),
+  .theme-toggle:hover:not(:active) {
     translate: 0 -4px;
   }
   .read-button:hover span {
@@ -192,5 +196,12 @@
   }
   .footer-social-link:hover svg {
     transform: rotate(-10deg) scale(1.12);
+  }
+  :root[data-theme="dark"] .portrait-stage::before {
+    opacity: 0.84;
+    transition: opacity 350ms ease;
+  }
+  :root[data-theme="dark"] .portrait-stage:has(.tilt-surface[data-tilting])::before {
+    opacity: 1;
   }
 }

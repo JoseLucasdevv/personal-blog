@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/post";
 import { Footer } from "@/components/footer";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { themeScript } from "@/lib/theme-preference";
 import "@/app/style.css";
 import "@/app/motion.css";
 
@@ -14,7 +16,10 @@ export function Shell({
   const en = locale === "en";
   const home = en ? "/en" : "/";
   return (
-    <html lang={en ? "en" : "pt-BR"}>
+    <html lang={en ? "en" : "pt-BR"} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <div className="shell">
           <header className="masthead">
@@ -30,6 +35,7 @@ export function Shell({
               <a href={en ? "/" : "/en"} hrefLang={en ? "pt-BR" : "en"}>
                 {en ? "PT" : "EN"}
               </a>
+              <ThemeToggle locale={locale} />
             </nav>
           </header>
           {children}
