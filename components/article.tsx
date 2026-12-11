@@ -4,7 +4,9 @@ import {
   contrast,
   imageUrl,
   postPath,
+  topicPath,
   topics,
+  type Badge,
   type Edition,
   type Locale,
   type Post,
@@ -117,20 +119,43 @@ export function Article({
   locale,
   date,
   preview = false,
+  badgeCatalog = [],
 }: {
   post: Post;
   locale: Locale;
   date?: string | null;
   preview?: boolean;
+  badgeCatalog?: Badge[];
 }) {
   const edition = post[locale]!;
   const en = locale === "en";
+  const primary = { slug: post.topic, ...topics[post.topic], color: post.color };
+  const catalog = new Map(badgeCatalog.map((badge) => [badge.slug, badge]));
+  const badges = [
+    primary,
+    ...post.badges.flatMap((slug) => {
+      const badge = catalog.get(slug);
+      return badge && slug !== primary.slug ? [badge] : [];
+    }),
+  ];
   return (
     <article className="article" style={appearance(post)}>
       <div className="article-lead">
-        <span className="pill accent">
-          {topics[post.topic][en ? "en" : "label"]}
-        </span>
+        <ul className="article-badges" aria-label={en ? "Topics" : "Temas"}>
+          {badges.map((badge) => {
+            const label = en ? badge.en : badge.label;
+            const style = { background: badge.color, color: contrast(badge.color).color };
+            return (
+              <li key={badge.slug}>
+                {preview ? (
+                  <span className="pill" style={style}>{label}</span>
+                ) : (
+                  <a className="pill" style={style} href={topicPath(badge.slug, locale)}>{label}</a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
         <h1>{edition.title}</h1>
         <p>{edition.summary}</p>
         <div className="byline">

@@ -1,6 +1,6 @@
 import "server-only";
 import { Pool } from "pg";
-import type { Post, PostSummary, SavedPost } from "./post";
+import { builtInBadges, type Badge, type Post, type PostSummary, type SavedPost } from "./post";
 
 const runtime = globalThis as typeof globalThis & { blogPool?: Pool };
 function db() {
@@ -14,7 +14,7 @@ function db() {
 type Row<T extends PostSummary = Post> = {
   id: string;
   slug: string;
-  content: Omit<T, "slug">;
+  content: Omit<T, "slug" | "badges"> & { badges?: string[] };
   status: SavedPost["status"];
   version: number;
   published_at: Date | null;
@@ -23,6 +23,7 @@ type Row<T extends PostSummary = Post> = {
 function toPost<T extends PostSummary>(row: Row<T>) {
   return {
     ...row.content,
+    badges: row.content.badges ?? [],
     id: row.id,
     slug: row.slug,
     status: row.status,
@@ -30,6 +31,27 @@ function toPost<T extends PostSummary>(row: Row<T>) {
     publishedAt: row.published_at?.toISOString() ?? null,
     updatedAt: row.updated_at.toISOString(),
   };
+}
+export async function badges(slugs?: string[]): Promise<Badge[]> {
+  const builtIn = builtInBadges.filter((badge) => !slugs || slugs.includes(badge.slug));
+  const custom = slugs?.filter((slug) => !builtIn.some((badge) => badge.slug === slug));
+  if (custom?.length === 0) return builtIn;
+  const { rows } = custom
+    ? await db().query<Badge>(
+        "SELECT slug, label, en, color FROM badges WHERE slug = ANY($1)",
+        [custom],
+      )
+    : await db().query<Badge>("SELECT slug, label, en, color FROM badges ORDER BY lower(label), slug");
+  return [...builtIn, ...rows];
+}
+export async function insertBadge(badge: Badge) {
+  const { rows } = await db().query<Badge>(
+    `INSERT INTO badges (slug, label, en, color)
+     VALUES ($1, $2, $3, $4) ON CONFLICT (slug) DO NOTHING
+     RETURNING slug, label, en, color`,
+    [badge.slug, badge.label, badge.en, badge.color],
+  );
+  return rows[0];
 }
 const summaryColumns = `id, slug, status, version, updated_at, published_at,
   (content #- '{pt,blocks}') #- '{en,blocks}' AS content`;

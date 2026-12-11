@@ -10,6 +10,8 @@ import {
   emptyPost,
   contrast,
   imageUrl,
+  slugify,
+  type Badge,
   type Post,
   type Block,
   type Edition,
@@ -18,6 +20,7 @@ import {
   type Locale,
   type Topic,
 } from "@/lib/post";
+import { BadgePicker } from "./badge-picker";
 
 function ImageInput({
   asset,
@@ -84,15 +87,7 @@ function ImageInput({
     </div>
   );
 }
-const slugify = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 100);
-export function Editor({ initial }: { initial?: SavedPost }) {
+export function Editor({ initial, catalog }: { initial?: SavedPost; catalog: Badge[] }) {
   const router = useRouter();
   const [post, setPost] = useState<Post>(initial ?? emptyPost);
   const [saved, setSaved] = useState(initial);
@@ -103,7 +98,12 @@ export function Editor({ initial }: { initial?: SavedPost }) {
   const [message, setMessage] = useState("");
   const [busy, start] = useTransition();
   const [uploading, setUploading] = useState(false);
-  const locked = uploading || busy;
+  const [creatingBadge, setCreatingBadge] = useState(false);
+  const [createdBadges, setCreatedBadges] = useState<Badge[]>([]);
+  const availableBadges = [...catalog, ...createdBadges.filter(
+    (badge) => !catalog.some((item) => item.slug === badge.slug),
+  )];
+  const locked = uploading || busy || creatingBadge;
   const edition = post[locale]!;
   const tone = contrast(post.color);
   function patch(p: Partial<Post>) {
@@ -204,6 +204,7 @@ export function Editor({ initial }: { initial?: SavedPost }) {
           locale={locale}
           preview
           date={saved?.publishedAt}
+          badgeCatalog={availableBadges}
         />
       ) : (
         <fieldset disabled={locked} className="editor-grid">
@@ -333,12 +334,16 @@ export function Editor({ initial }: { initial?: SavedPost }) {
           <aside className="editor-pane">
             <h2>Aparência</h2>
             <label>
-              Tema
+              Tema principal
               <select
                 value={post.topic}
                 onChange={(e) => {
                   const topic = e.target.value as Topic;
-                  patch({ topic, color: topics[topic].color });
+                  patch({
+                    topic,
+                    color: topics[topic].color,
+                    badges: post.badges.filter((slug) => slug !== topic),
+                  });
                 }}
               >
                 {Object.entries(topics).map(([v, t]) => (
@@ -348,6 +353,21 @@ export function Editor({ initial }: { initial?: SavedPost }) {
                 ))}
               </select>
             </label>
+            <BadgePicker
+              catalog={availableBadges}
+              topic={post.topic}
+              selected={post.badges}
+              creating={creatingBadge}
+              onCreating={setCreatingBadge}
+              onChange={(badges) => patch({ badges })}
+              onCreate={(badge) => {
+                setCreatedBadges((previous) => [...previous, badge]);
+                setPost((previous) => ({
+                  ...previous,
+                  badges: [...previous.badges, badge.slug],
+                }));
+              }}
+            />
             <div>
               <span className="field-name">Cor da capa</span>
               <div className="swatches">

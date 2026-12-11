@@ -6,8 +6,8 @@ import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 import { v2 as cloudinary } from "cloudinary";
 import { requireOwner } from "@/lib/auth";
-import { postSchema } from "@/lib/post";
-import { changeTrash, purgeExpired, save } from "@/lib/store";
+import { badgeSchema, postSchema, slugify, topics } from "@/lib/post";
+import { badges, changeTrash, insertBadge, purgeExpired, save } from "@/lib/store";
 
 const record = z.object({ id: z.uuid(), version: z.number().int().positive() });
 const saveSchema = z.object({
@@ -28,6 +28,8 @@ function refresh() {
   revalidatePath("/rss.xml");
   revalidatePath("/sitemap.xml");
   revalidatePath("/capas/[locale]/[slug]", "page");
+  revalidatePath("/temas/[topic]", "page");
+  revalidatePath("/en/temas/[topic]", "page");
 }
 export async function savePost(input: unknown) {
   await requireOwner();
@@ -48,6 +50,9 @@ export async function savePost(input: unknown) {
         "Para publicar, preencha o resumo e adicione conteúdo em cada idioma.",
     };
   }
+  if (post.badges.length && (await badges(post.badges)).length !== post.badges.length) {
+    return { error: "Uma das badges não foi encontrada. Atualize o painel e tente novamente." };
+  }
   await purgeExpired();
   try {
     const result = await save(
@@ -67,6 +72,20 @@ export async function savePost(input: unknown) {
       };
     throw error;
   }
+}
+export async function createBadge(input: unknown) {
+  await requireOwner();
+  const parsed = badgeSchema.safeParse(input);
+  if (!parsed.success) return { error: "Confira o nome e a cor da badge." };
+
+  const { label, en, color } = parsed.data;
+  const slug = slugify(label);
+  if (!slug) return { error: "Use pelo menos uma letra ou um número no nome da badge." };
+  if (Object.hasOwn(topics, slug)) return { error: "Já existe uma badge com esse nome." };
+
+  const badge = await insertBadge({ slug, label, en: en || label, color });
+  if (!badge) return { error: "Já existe uma badge com esse nome." };
+  return { badge };
 }
 export async function setTrash(input: unknown) {
   await requireOwner();

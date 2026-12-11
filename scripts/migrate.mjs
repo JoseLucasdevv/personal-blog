@@ -11,6 +11,9 @@ try {
   await client.query(
     await readFile(new URL("../db/001-posts.sql", import.meta.url), "utf8"),
   );
+  await client.query(
+    await readFile(new URL("../db/002-badges.sql", import.meta.url), "utf8"),
+  );
   await client.query("COMMIT");
 } finally {
   await client.end();

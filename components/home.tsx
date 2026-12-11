@@ -1,5 +1,5 @@
 import { published } from "@/lib/store";
-import { postPath, topics, type Locale, type Topic } from "@/lib/post";
+import { builtInBadges, contrast, postPath, topicPath, type Badge, type Locale } from "@/lib/post";
 import { appearance, Cover, formatDate } from "./article";
 import { TiltCard } from "./tilt-card";
 
@@ -8,18 +8,23 @@ export async function Home({
   selected,
 }: {
   locale: Locale;
-  selected?: Topic;
+  selected?: Badge;
 }) {
   const en = locale === "en";
   const all = (await published()).filter((p) => p[locale]);
-  const posts = selected ? all.filter((p) => p.topic === selected) : all;
+  const posts = selected
+    ? all.filter((p) => p.topic === selected.slug || p.badges.includes(selected.slug))
+    : all;
+  const filters = selected && !builtInBadges.some((badge) => badge.slug === selected.slug)
+    ? [...builtInBadges, selected]
+    : builtInBadges;
   const featured = !selected ? posts[0] : null;
   const prefix = en ? "/en" : "";
   return (
     <main>
       <section className={selected ? "intro" : "intro home-intro"}>
         {selected ? (
-          <h1>{topics[selected][en ? "en" : "label"]}</h1>
+          <h1>{en ? selected.en : selected.label}</h1>
         ) : (
           <h1>
             {en ? (
@@ -61,15 +66,15 @@ export async function Home({
             {en ? "All" : "Todos"}
           </a>
         )}
-        {Object.entries(topics).map(([key, topic]) => (
+        {filters.map((badge) => (
           <a
-            key={key}
+            key={badge.slug}
             className="pill"
-            style={{ background: topic.color }}
-            aria-current={key === selected ? "page" : undefined}
-            href={prefix + "/temas/" + key}
+            style={{ background: badge.color, color: contrast(badge.color).color }}
+            aria-current={badge.slug === selected?.slug ? "page" : undefined}
+            href={topicPath(badge.slug, locale)}
           >
-            {en ? topic.en : topic.label}
+            {en ? badge.en : badge.label}
           </a>
         ))}
       </nav>

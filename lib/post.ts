@@ -26,11 +26,32 @@ export const blockLabels = {
 export type Kind = keyof typeof blockLabels;
 export type Topic = keyof typeof topics;
 export type Locale = "pt" | "en";
+export type Badge = { slug: string; label: string; en: string; color: string };
+export const builtInBadges = Object.entries(topics).map(([slug, topic]) => ({
+  slug,
+  ...topic,
+}));
 const assetId = z.string().regex(/^blog\/[a-f0-9-]{36}$/);
 export const slugSchema = z
   .string()
   .max(100)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const hexColor = z.string().regex(/^#[0-9a-f]{6}$/i);
+export const badgeSchema = z.object({
+  label: z.string().trim().min(1).max(40),
+  en: z.string().trim().max(40),
+  color: hexColor,
+});
+export function slugify(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 100)
+    .replace(/-$/, "");
+}
 export const block = z.discriminatedUnion("type", [
   z.object({
     type: z.enum([
@@ -58,12 +79,17 @@ export const postSchema = z
   .object({
     slug: slugSchema,
     topic: z.enum(Object.keys(topics) as [Topic, ...Topic[]]),
-    color: z.string().regex(/^#[a-f0-9]{6}$/i),
+    badges: z.array(slugSchema).default([]),
+    color: hexColor,
     font: z.enum(fonts),
     cover: assetId.nullable(),
     pt: edition,
     en: edition.nullable(),
   })
+  .transform((post) => ({
+    ...post,
+    badges: [...new Set(post.badges)].filter((slug) => slug !== post.topic),
+  }))
   .refine((p) => JSON.stringify(p).length <= 240000, "Post muito longo.");
 export type Block = z.infer<typeof block>;
 export type Edition = z.infer<typeof edition>;
@@ -84,6 +110,7 @@ export function emptyPost(): Post {
   return {
     slug: "",
     topic: "projetos",
+    badges: [],
     color: topics.projetos.color,
     font: fonts[0],
     cover: null,
@@ -119,5 +146,8 @@ export function imageUrl(asset: string, transform: string) {
 }
 export function postPath(slug: string, locale: Locale = "pt") {
   return (locale === "en" ? "/en" : "") + "/posts/" + slug;
+}
+export function topicPath(slug: string, locale: Locale) {
+  return (locale === "en" ? "/en" : "") + "/temas/" + slug;
 }
 export const siteUrl = "https://blog.joselucas.dev";

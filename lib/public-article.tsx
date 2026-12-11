@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { publicPost } from "./store";
+import { badges, publicPost } from "./store";
 import { postPath, slugSchema, type Locale } from "./post";
 import { Article } from "@/components/article";
 
@@ -49,7 +49,7 @@ export async function PublicArticle({
   const post = await get(slug, locale);
   return (
     <main className="public-article">
-      <Article post={post} locale={locale} date={post.publishedAt} />
+      <Article post={post} locale={locale} date={post.publishedAt} badgeCatalog={await badges(post.badges)} />
     </main>
   );
 }
