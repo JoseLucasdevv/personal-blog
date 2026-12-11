@@ -37,8 +37,8 @@ export async function Home({
           <>
             <p className="intro-author">
               {en
-                ? "I’m José Lucas Oliveira. I’ve worked as a software engineer for over three years. If we sat down for coffee, I’d probably start by telling you about a project. Ten minutes later, we might be wondering why an idea that sounded so promising never took off. I started this blog to see where those conversations go."
-                : "Sou José Lucas Oliveira. Trabalho como engenheiro de software há mais de três anos. Se a gente sentasse pra tomar um café, eu provavelmente começaria te contando de um projeto. Dez minutos depois, talvez a gente estivesse tentando entender por que uma ideia tão boa ficou só no papel. Abri este blog pra ver aonde essas conversas vão."}
+                ? "I like asking people what happened to an idea they told me about years ago. Sometimes they lost interest. Sometimes they actually did it and forgot to tell me. When someone asks about one of mine, it usually takes me a minute. I wanted a place to write about that, too."
+                : "Gosto de perguntar que fim levou uma ideia que alguém me contou anos atrás. Às vezes a pessoa perdeu a vontade. Às vezes fez mesmo e esqueceu de me avisar. Quando me perguntam das minhas, eu costumo demorar um pouco pra responder. Queria um lugar pra escrever sobre isso também."}
             </p>
             <div className="portrait-stage" aria-hidden="true">
               <TiltCard className="portrait-card">

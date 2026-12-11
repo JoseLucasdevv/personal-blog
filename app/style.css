@@ -841,7 +841,7 @@ details summary {
     gap: 18px;
   }
   .featured-cover {
-    width: clamp(124px, 49%, 200px);
+    width: min(82%, 320px);
     align-self: center;
   }
   .archive {
