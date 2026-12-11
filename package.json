@@ -1,0 +1,41 @@
+{
+  "name": "joselucas-blog",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
+    "db:first-draft": "node --env-file-if-exists=.env.local scripts/first-draft.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.1",
+    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "cloudinary": "^2.11.0",
+    "next": "^16.5.1",
+    "next-auth": "^4.24.15",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pg": "^8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3",
+    "vitest": "^4"
+  }
+}

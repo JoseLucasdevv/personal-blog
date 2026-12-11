@@ -1,0 +1,46 @@
+{
+  "slug": "o-html-que-meu-portfolio-entregava",
+  "topic": "projetos",
+  "color": "#ff9b3d",
+  "font": "Alegreya Sans",
+  "cover": null,
+  "pt": {
+    "title": "O HTML que meu portfólio entregava",
+    "summary": "No navegador dava para ler cada case. Na resposta do servidor, o texto só aparecia depois que o React rodava. Um passo no build mudou isso.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Se você abre um dos meus projetos pelo portfólio, encontra o problema, as escolhas técnicas e as imagens do sistema. A primeira versão dependia do JavaScript para montar tudo isso. Para conferir o que um leitor sem JavaScript recebia, bastava abrir o código-fonte da página, em vez de inspecionar o DOM já montado."
+      },
+      {
+        "type": "code",
+        "text": "<div id=\"root\"></div>"
+      },
+      {
+        "type": "heading",
+        "text": "A mudança ficou no build"
+      },
+      {
+        "type": "paragraph",
+        "text": "Mantive a aplicação em React e acrescentei um passo depois do build do Vite. Um servidor local abre a pasta dist. O Puppeteer percorre as rotas em português e em inglês, espera o conteúdo aparecer e lê o HTML que o navegador montou."
+      },
+      {
+        "type": "code",
+        "text": "const html = \"<!doctype html>\\n\" +\n  (await page.evaluate(() => document.documentElement.outerHTML));"
+      },
+      {
+        "type": "paragraph",
+        "text": "O script espera terminar a coleta de todas as páginas antes de gravar o index.html de cada rota. Assim, enquanto o navegador percorre a lista, o servidor continua entregando o mesmo template de entrada."
+      },
+      {
+        "type": "heading",
+        "text": "Como conferir o resultado"
+      },
+      {
+        "type": "paragraph",
+        "text": "Depois do build, dá para abrir o arquivo de um case dentro de dist/work e procurar uma frase do projeto. Encontrar essa frase no HTML mostra que ela já pode ser lida antes de o JavaScript executar. Indexação no Google é outra medição. Esse teste verifica exatamente o que meu servidor entrega."
+      }
+    ]
+  },
+  "en": null
+}
