@@ -125,7 +125,7 @@ export function Article({
         <h1>{edition.title}</h1>
         <p>{edition.summary}</p>
         <div className="byline">
-          <img src="/jose-lucas.webp" alt="" width="38" height="38" />
+          <img src="/jose-lucas.jpg" alt="" width="38" height="38" />
           <b>José Lucas Oliveira</b>
           {date && <time dateTime={date}>{formatDate(date, locale)}</time>}
           {!preview && post.en && (

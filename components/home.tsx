@@ -17,40 +17,31 @@ export async function Home({
   return (
     <main>
       <section className="intro">
-        <div className="hero-copy">
-          {selected ? (
-            <h1>{topics[selected][en ? "en" : "label"]}</h1>
-          ) : (
-            <h1>
-              {en ? (
-                <>
-                  I write about what I <i>build</i>, what I <i>study</i> and
-                  what I <i>think</i> about technology.
-                </>
-              ) : (
-                <>
-                  Escrevo sobre o que eu <i>construo</i>, o que eu <i>estudo</i>{" "}
-                  e o que eu <i>penso</i> de tecnologia.
-                </>
-              )}
-            </h1>
-          )}
-          {!selected && (
+        {selected ? (
+          <h1>{topics[selected][en ? "en" : "label"]}</h1>
+        ) : (
+          <h1>
+            {en ? (
+              <>
+                I write about what I <i>build</i>, what I <i>study</i> and what
+                I <i>think</i> about technology.
+              </>
+            ) : (
+              <>
+                Escrevo sobre o que eu <i>construo</i>, o que eu <i>estudo</i> e
+                o que eu <i>penso</i> de tecnologia.
+              </>
+            )}
+          </h1>
+        )}
+        {!selected && (
+          <div className="intro-author">
+            <img src="/jose-lucas.jpg" alt="" width="72" height="72" />
             <p>
               {en
                 ? "I'm José Lucas, a full stack developer in Teresina. Here are the stories behind my projects, my study notes and a few opinions."
                 : "Sou José Lucas, desenvolvedor full stack em Teresina. Aqui ficam os bastidores dos sistemas que eu faço, minhas anotações de estudo e algumas opiniões."}
             </p>
-          )}
-        </div>
-        {!selected && (
-          <div className="portrait">
-            <img
-              src="/jose-lucas.webp"
-              alt="José Lucas Oliveira"
-              width="714"
-              height="720"
-            />
           </div>
         )}
       </section>
