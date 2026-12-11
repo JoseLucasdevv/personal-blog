@@ -44,7 +44,7 @@ export async function Home({
               <TiltCard className="portrait-card">
                 <div className="portrait-print">
                   <img
-                    src="/jose-lucas-portrait.webp"
+                    src="/jose-lucas-casual.webp"
                     alt=""
                     width="512"
                     height="512"
