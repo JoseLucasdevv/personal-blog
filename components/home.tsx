@@ -43,7 +43,12 @@ export async function Home({
             <div className="portrait-stage" aria-hidden="true">
               <TiltCard className="portrait-card">
                 <div className="portrait-print">
-                  <img src="/jose-lucas.jpg" alt="" width="150" height="150" />
+                  <img
+                    src="/jose-lucas-portrait.webp"
+                    alt=""
+                    width="512"
+                    height="512"
+                  />
                 </div>
               </TiltCard>
             </div>
