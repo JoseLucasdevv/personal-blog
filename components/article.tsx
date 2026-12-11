@@ -135,7 +135,7 @@ export function Article({
         <p>{edition.summary}</p>
         <div className="byline">
           <img src="/jose-lucas.jpg" alt="" width="38" height="38" />
-          <b>José Lucas Oliveira</b>
+          <b>@joselucasvo_</b>
           {date && <time dateTime={date}>{formatDate(date, locale)}</time>}
           {!preview && post.en && (
             <a href={postPath(post.slug, en ? "pt" : "en")}>
