@@ -4,6 +4,7 @@
 @import "@fontsource/alegreya/latin-700.css";
 @import "@fontsource/space-grotesk/latin-700.css";
 @import "@fontsource/bricolage-grotesque/latin-700.css";
+@import "@fontsource/geist/latin-600.css";
 @import "@fontsource/geist-mono/latin-400.css";
 
 :root {
@@ -51,7 +52,6 @@ img {
   margin: auto;
 }
 .masthead,
-footer,
 .group-head,
 .admin-nav,
 .post-info,
@@ -294,18 +294,66 @@ h2 {
   object-fit: cover;
   z-index: -1;
 }
-footer {
+.site-footer {
+  display: grid;
+  gap: 20px;
   border-top: 1px solid var(--line);
   padding: 25px 0 38px;
-  color: var(--muted);
-  font-size: 0.9rem;
 }
-footer .brand {
+.footer-social-links,
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.footer-social-links {
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
   color: var(--ink);
-  font-size: 1.3rem;
+  font: 600 14px/1.5 "Geist", system-ui, sans-serif;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-footer a:last-child {
-  margin-left: auto;
+.footer-social-link svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--social-color);
+}
+.footer-social-link:hover {
+  border-color: var(--social-color);
+  box-shadow: 0 14px 30px -16px var(--social-color);
+  transform: translateY(-3px);
+}
+.footer-meta {
+  gap: 10px 20px;
+  color: var(--muted);
+  font: 400 12px/1.5 "Geist Mono", monospace;
+}
+.footer-meta .brand {
+  color: var(--ink);
+  font: 700 1.2rem/1 "Space Grotesk", system-ui, sans-serif;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-social-link {
+    transition: none;
+  }
+  .footer-social-link:hover {
+    transform: none;
+  }
 }
 .article {
   padding: 42px 0 72px;
@@ -656,9 +704,6 @@ details summary {
   }
   .tabs {
     gap: 8px;
-  }
-  footer {
-    gap: 12px;
   }
   .copy {
     max-width: 100%;

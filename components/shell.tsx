@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/post";
+import { Footer } from "@/components/footer";
 import "@/app/style.css";
 
 export function Shell({
@@ -31,13 +32,7 @@ export function Shell({
             </nav>
           </header>
           {children}
-          <footer>
-            <a className="brand small" href={home}>
-              joselucasvo_
-            </a>
-            <span>José Lucas Oliveira</span>
-            <a href="/rss.xml">RSS</a>
-          </footer>
+          <Footer locale={locale} home={home} />
         </div>
       </body>
     </html>
