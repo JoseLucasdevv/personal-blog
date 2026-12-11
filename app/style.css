@@ -524,6 +524,31 @@ mark,
 .admin {
   min-height: 65vh;
 }
+.rss-subscription {
+  max-width: 680px;
+  margin-inline: auto;
+  padding-bottom: clamp(48px, 7vw, 96px);
+}
+.rss-subscription .intro-author {
+  margin: 20px 0 28px;
+}
+.rss-address {
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  margin-bottom: 18px;
+}
+.rss-address .row {
+  margin-top: 8px;
+}
+.rss-address .row input[type="url"] {
+  flex: 1 1 28ch;
+  min-width: 0;
+}
+.rss-address [role="status"]:not(:empty) {
+  margin-top: 10px;
+}
 .login {
   max-width: 620px;
   padding: 65px 0 80px;

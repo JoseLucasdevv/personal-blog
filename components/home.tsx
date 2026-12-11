@@ -134,7 +134,7 @@ export async function Home({
                   ? "Ainda não há posts publicados neste tema."
                   : "O primeiro post está a caminho."}
             </p>
-            <a className="button secondary read-button" href="/rss.xml">
+            <a className="button secondary read-button" href={prefix + "/rss"}>
               {en ? "Follow the RSS feed" : "Acompanhar por RSS"}
               <span aria-hidden="true">&rarr;</span>
             </a>

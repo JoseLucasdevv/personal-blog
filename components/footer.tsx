@@ -102,7 +102,7 @@ export function Footer({ locale, home }: { locale: Locale; home: string }) {
           joselucasvo_
         </a>
         <span>José Lucas Oliveira</span>
-        <a href="/rss.xml">RSS</a>
+        <a href={en ? "/en/rss" : "/rss"}>RSS</a>
       </div>
     </footer>
   );

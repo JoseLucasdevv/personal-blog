@@ -28,7 +28,7 @@ export function Shell({
             </a>
             <nav aria-label={en ? "Navigation" : "Navegação"}>
               <a href={home + "#arquivo"}>{en ? "Archive" : "Arquivo"}</a>
-              <a href="/rss.xml">RSS</a>
+              <a href={en ? "/en/rss" : "/rss"}>RSS</a>
               <a href="https://joselucas.dev">
                 {en ? "Portfolio" : "Portfólio"}
               </a>
