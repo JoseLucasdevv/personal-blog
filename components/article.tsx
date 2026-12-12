@@ -1,7 +1,5 @@
 import { ShareCover } from "./share-cover";
-import { GlossaryTip } from "./glossary-tip";
-import { createGlossary } from "@/lib/glossary";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import {
   contrast,
   imageUrl,
@@ -9,6 +7,7 @@ import {
   topicPath,
   topics,
   type Badge,
+  type Block,
   type Edition,
   type Locale,
   type Post,
@@ -56,66 +55,88 @@ export function Cover({
     </div>
   );
 }
-function Body({ edition, inline }: { edition: Edition; inline: (text: string) => ReactNode }) {
-  return (
-    <div className="prose">
-      {edition.blocks.map((b, i) => {
-        switch (b.type) {
-          case "paragraph": {
-            const citation = b.text.match(/^(\[\d+\]\s[\s\S]*?\s)(https:\/\/[^\s]+)$/);
-            if (citation) {
-              return (
-                <p key={i}>
-                  {inline(citation[1])}<a href={citation[2]}>{citation[2]}</a>
-                </p>
-              );
-            }
-            return <p key={i}>{inline(b.text)}</p>;
-          }
-          case "heading":
-            return <h2 key={i}>{inline(b.text)}</h2>;
-          case "highlight":
-            return (
-              <p key={i}>
-                <mark>{inline(b.text)}</mark>
-              </p>
-            );
-          case "number":
-            return (
-              <p className="big-number" key={i}>
-                {b.text}
-              </p>
-            );
-          case "quote":
-            return <blockquote key={i}>{inline(b.text)}</blockquote>;
-          case "code":
-            return (
-              <pre key={i}>
-                <code>{b.text}</code>
-              </pre>
-            );
-          case "image":
-            return (
-              <figure key={i}>
-                <img
-                  loading="lazy"
-                  src={imageUrl(b.asset, "c_limit,w_680")}
-                  srcSet={[680, 1360, 2040]
-                    .map(
-                      (w) =>
-                        imageUrl(b.asset, "c_limit,w_" + w) + " " + w + "w",
-                    )
-                    .join(", ")}
-                  sizes="(max-width: 740px) 92vw, 680px"
-                  alt={b.alt}
-                />
-              </figure>
-            );
-        }
-      })}
-    </div>
-  );
+function renderBlock(b: Block, i: number) {
+  switch (b.type) {
+    case "paragraph": {
+      const citation = b.text.match(/^(\[\d+\]\s[\s\S]*?\s)(https:\/\/[^\s]+)$/);
+      if (citation) {
+        return (
+          <p key={i}>
+            {citation[1]}<a href={citation[2]}>{citation[2]}</a>
+          </p>
+        );
+      }
+      return <p key={i}>{b.text}</p>;
+    }
+    case "heading":
+      return <h2 key={i}>{b.text}</h2>;
+    case "highlight":
+      return (
+        <p key={i}>
+          <mark>{b.text}</mark>
+        </p>
+      );
+    case "number":
+      return (
+        <p className="big-number" key={i}>
+          {b.text}
+        </p>
+      );
+    case "quote":
+      return <blockquote key={i}>{b.text}</blockquote>;
+    case "code":
+      return (
+        <pre key={i}>
+          <code>{b.text}</code>
+        </pre>
+      );
+    case "image":
+      return (
+        <figure key={i}>
+          <img
+            loading="lazy"
+            src={imageUrl(b.asset, "c_limit,w_680")}
+            srcSet={[680, 1360, 2040]
+              .map(
+                (w) =>
+                  imageUrl(b.asset, "c_limit,w_" + w) + " " + w + "w",
+              )
+              .join(", ")}
+            sizes="(max-width: 740px) 92vw, 680px"
+            alt={b.alt}
+          />
+        </figure>
+      );
+  }
 }
+
+function Body({ edition, locale }: { edition: Edition; locale: Locale }) {
+  const blocks = edition.blocks.map(renderBlock);
+  const entries = edition.glossary
+    ?.filter(({ term, definition }) => term.trim() && definition.trim())
+    .sort((a, b) => a.term.localeCompare(b.term, locale, { sensitivity: "base" }));
+
+  if (entries?.length) {
+    const references = edition.blocks.findIndex(
+      (block) => block.type === "heading" && /^(referências(?: bibliográficas)?|references)$/i.test(block.text.trim()),
+    );
+    blocks.splice(references < 0 ? blocks.length : references, 0,
+      <section key="glossary" className="article-glossary" aria-labelledby="glossary">
+        <h2 id="glossary">{locale === "pt" ? "Glossário" : "Glossary"}</h2>
+        <dl>
+          {entries.map(({ term, definition }, i) => (
+            <div key={i}>
+              <dt>{term}</dt>
+              <dd>{definition}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>,
+    );
+  }
+  return <div className="prose">{blocks}</div>;
+}
+
 export function Article({
   post,
   locale,
@@ -130,16 +151,6 @@ export function Article({
   badgeCatalog?: Badge[];
 }) {
   const edition = post[locale]!;
-  const split = createGlossary(locale, edition.glossary);
-  function inline(text: string) {
-    return split(text).map((part, index) =>
-      typeof part === "string" ? part : (
-        <button key={index} type="button" className="glossary-term" aria-description={part.definition}>
-          {part.term}
-        </button>
-      ),
-    );
-  }
   const en = locale === "en";
   const primary = { slug: post.topic, ...topics[post.topic], color: post.color };
   const catalog = new Map(badgeCatalog.map((badge) => [badge.slug, badge]));
@@ -168,8 +179,8 @@ export function Article({
             );
           })}
         </ul>
-        <h1>{inline(edition.title)}</h1>
-        <p>{inline(edition.summary)}</p>
+        <h1>{edition.title}</h1>
+        <p>{edition.summary}</p>
         <div className="byline">
           <img src="/jose-lucas.jpg" alt="" width="38" height="38" />
           <b>@joselucasvo_</b>
@@ -188,8 +199,7 @@ export function Article({
           alt=""
         />
       )}
-      <Body edition={edition} inline={inline} />
-      <GlossaryTip />
+      <Body edition={edition} locale={locale} />
     </article>
   );
 }

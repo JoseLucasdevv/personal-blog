@@ -21,7 +21,8 @@ import {
   type Topic,
 } from "@/lib/post";
 import { BadgePicker } from "./badge-picker";
-import type { GlossaryEntry } from "@/lib/glossary";
+
+type GlossaryEntry = NonNullable<Edition["glossary"]>[number];
 
 function GlossaryEditor({
   entries,
@@ -37,8 +38,8 @@ function GlossaryEditor({
     <details>
       <summary>Glossário desta edição ({entries.length})</summary>
       <p>
-        Termos como IA, CRM e vibe coding já têm explicações. Adicione uma expressão
-        ou substitua a definição padrão neste idioma. Confira o resultado na prévia.
+        Inclua só os termos incomuns que precisam de explicação. O glossário
+        aparece em ordem alfabética no fim do texto, antes das referências.
       </p>
       {entries.map((entry, i) => (
         <div className="block" key={i}>
