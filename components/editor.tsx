@@ -21,6 +21,52 @@ import {
   type Topic,
 } from "@/lib/post";
 import { BadgePicker } from "./badge-picker";
+import type { GlossaryEntry } from "@/lib/glossary";
+
+function GlossaryEditor({
+  entries,
+  onChange,
+}: {
+  entries: GlossaryEntry[];
+  onChange: (entries: GlossaryEntry[]) => void;
+}) {
+  function edit(index: number, change: Partial<GlossaryEntry>) {
+    onChange(entries.map((entry, i) => i === index ? { ...entry, ...change } : entry));
+  }
+  return (
+    <details>
+      <summary>Glossário desta edição ({entries.length})</summary>
+      <p>
+        Termos como IA, CRM e vibe coding já têm explicações. Adicione uma expressão
+        ou substitua a definição padrão neste idioma. Confira o resultado na prévia.
+      </p>
+      {entries.map((entry, i) => (
+        <div className="block" key={i}>
+          <label>
+            Palavra ou expressão
+            <input value={entry.term} maxLength={80}
+              onChange={(e) => edit(i, { term: e.target.value })} />
+          </label>
+          <label>
+            Explicação
+            <textarea rows={2} maxLength={320} value={entry.definition}
+              onChange={(e) => edit(i, { definition: e.target.value })} />
+          </label>
+          <div className="row">
+            <button type="button" className="quiet"
+              onClick={() => onChange(entries.filter((_, index) => index !== i))}>
+              Remover termo
+            </button>
+          </div>
+        </div>
+      ))}
+      <button type="button" className="secondary" disabled={entries.length >= 80}
+        onClick={() => onChange([...entries, { term: "", definition: "" }])}>
+        Adicionar termo
+      </button>
+    </details>
+  );
+}
 
 function ImageInput({
   asset,
@@ -123,6 +169,15 @@ export function Editor({ initial, catalog }: { initial?: SavedPost; catalog: Bad
     updateEdition({ blocks });
   }
   function submit(publish: boolean) {
+    for (const lang of ["pt", "en"] as const) {
+      const entries = post[lang]?.glossary ?? [];
+      if (entries.some((entry) => !entry.term.trim() || !entry.definition.trim())) {
+        setLocale(lang);
+        setPreview(false);
+        setMessage("Preencha o termo e a explicação ou remova a entrada incompleta do glossário.");
+        return;
+      }
+    }
     if (
       !publish &&
       saved?.status === "published" &&
@@ -235,6 +290,10 @@ export function Editor({ initial, catalog }: { initial?: SavedPost; catalog: Bad
                 onChange={(e) => updateEdition({ summary: e.target.value })}
               />
             </label>
+            <GlossaryEditor
+              entries={edition.glossary ?? []}
+              onChange={(glossary) => updateEdition({ glossary })}
+            />
             <h2>Conteúdo</h2>
             {edition.blocks.map((b, i) => (
               <div className="block" key={i}>

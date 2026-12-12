@@ -54,7 +54,7 @@ export async function insertBadge(badge: Badge) {
   return rows[0];
 }
 const summaryColumns = `id, slug, status, version, updated_at, published_at,
-  (content #- '{pt,blocks}') #- '{en,blocks}' AS content`;
+  content #- '{pt,blocks}' #- '{en,blocks}' #- '{pt,glossary}' #- '{en,glossary}' AS content`;
 export async function published() {
   const rows = await db().query<Row<PostSummary>>(
     `SELECT ${summaryColumns} FROM posts WHERE status='published' ORDER BY published_at DESC, id`,

@@ -36,7 +36,7 @@ export async function savePost(input: unknown) {
   const parsed = saveSchema.safeParse(input);
   if (!parsed.success)
     return {
-      error: "Confira título, endereço, data, imagens e blocos de texto.",
+      error: "Confira título, endereço, data, imagens, glossário e blocos de texto.",
     };
   const { post, publish, existing, date } = parsed.data;
   if (

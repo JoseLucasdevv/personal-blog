@@ -1,5 +1,7 @@
 import { ShareCover } from "./share-cover";
-import type { CSSProperties } from "react";
+import { GlossaryTip } from "./glossary-tip";
+import { createGlossary } from "@/lib/glossary";
+import type { CSSProperties, ReactNode } from "react";
 import {
   contrast,
   imageUrl,
@@ -54,7 +56,7 @@ export function Cover({
     </div>
   );
 }
-export function Body({ edition }: { edition: Edition }) {
+function Body({ edition, inline }: { edition: Edition; inline: (text: string) => ReactNode }) {
   return (
     <div className="prose">
       {edition.blocks.map((b, i) => {
@@ -64,18 +66,18 @@ export function Body({ edition }: { edition: Edition }) {
             if (citation) {
               return (
                 <p key={i}>
-                  {citation[1]}<a href={citation[2]}>{citation[2]}</a>
+                  {inline(citation[1])}<a href={citation[2]}>{citation[2]}</a>
                 </p>
               );
             }
-            return <p key={i}>{b.text}</p>;
+            return <p key={i}>{inline(b.text)}</p>;
           }
           case "heading":
-            return <h2 key={i}>{b.text}</h2>;
+            return <h2 key={i}>{inline(b.text)}</h2>;
           case "highlight":
             return (
               <p key={i}>
-                <mark>{b.text}</mark>
+                <mark>{inline(b.text)}</mark>
               </p>
             );
           case "number":
@@ -85,7 +87,7 @@ export function Body({ edition }: { edition: Edition }) {
               </p>
             );
           case "quote":
-            return <blockquote key={i}>{b.text}</blockquote>;
+            return <blockquote key={i}>{inline(b.text)}</blockquote>;
           case "code":
             return (
               <pre key={i}>
@@ -128,6 +130,16 @@ export function Article({
   badgeCatalog?: Badge[];
 }) {
   const edition = post[locale]!;
+  const split = createGlossary(locale, edition.glossary);
+  function inline(text: string) {
+    return split(text).map((part, index) =>
+      typeof part === "string" ? part : (
+        <button key={index} type="button" className="glossary-term" aria-description={part.definition}>
+          {part.term}
+        </button>
+      ),
+    );
+  }
   const en = locale === "en";
   const primary = { slug: post.topic, ...topics[post.topic], color: post.color };
   const catalog = new Map(badgeCatalog.map((badge) => [badge.slug, badge]));
@@ -156,8 +168,8 @@ export function Article({
             );
           })}
         </ul>
-        <h1>{edition.title}</h1>
-        <p>{edition.summary}</p>
+        <h1>{inline(edition.title)}</h1>
+        <p>{inline(edition.summary)}</p>
         <div className="byline">
           <img src="/jose-lucas.jpg" alt="" width="38" height="38" />
           <b>@joselucasvo_</b>
@@ -176,7 +188,8 @@ export function Article({
           alt=""
         />
       )}
-      <Body edition={edition} />
+      <Body edition={edition} inline={inline} />
+      <GlossaryTip />
     </article>
   );
 }

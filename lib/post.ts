@@ -73,6 +73,10 @@ export const block = z.discriminatedUnion("type", [
 const edition = z.object({
   title: z.string().trim().min(1).max(140),
   summary: z.string().trim().max(320),
+  glossary: z.array(z.object({
+    term: z.string().trim().min(1).max(80),
+    definition: z.string().trim().min(1).max(320),
+  })).max(80).optional(),
   blocks: z.array(block).max(80),
 });
 export const postSchema = z
